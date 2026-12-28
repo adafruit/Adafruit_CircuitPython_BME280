@@ -40,8 +40,8 @@ try:
 
     from busio import I2C, SPI
     from digitalio import DigitalInOut
-except ImportError:
-    pass
+except (ImportError, RuntimeError):
+    I2C = SPI = DigitalInOut = None
 
 __version__ = "0.0.0+auto.0"
 __repo__ = "https://github.com/adafruit/Adafruit_CircuitPython_BME280.git"

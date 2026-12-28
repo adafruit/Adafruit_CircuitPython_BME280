@@ -3,8 +3,11 @@
 # SPDX-License-Identifier: MIT
 "Provides the protocol objects for I2C and SPI"
 
-from busio import I2C, SPI
-from digitalio import DigitalInOut
+try:
+    from busio import I2C, SPI
+    from digitalio import DigitalInOut
+except (ImportError, RuntimeError):
+    I2C = SPI = DigitalInOut = None
 
 
 class I2C_Impl:
